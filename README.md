@@ -6,7 +6,7 @@ Code and derived data accompanying:
 
 **Mallus, Yang, Kia, Grootswagers, Nunes, Ros, Wolfers (2026).**
 *A Lifespan Normative Reference for Spectral Signatures of Brain Activity.*
-Under review at *Nature Neuroscience*.
+Under review.
 
 ## Status
 

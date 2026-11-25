@@ -1,24 +1,84 @@
 # sqEEGNorms
 
-Normative models of the resting EEG spectrum across the lifespan: preprocessing, spectral features, GAMLSS normative models
-(one model per feature and cortical region, 121 models), z-scores of diagnostic cohorts, site transfer to a new site, and the
-analyses behind the figures and the supplementary information.
+Normative models of the resting EEG spectrum across the lifespan, with the code of the whole pipeline: preprocessing, spectral features,
+GAMLSS normative models (one model per feature and cortical region, 121 models), z-scores of diagnostic cohorts, site transfer to a new
+site, and the analyses behind the figures and the supplementary information.
 
-## Requirements
+Code and derived data accompanying:
 
-Create the environment `sqeegnorms` (Python 3.10, R 4.3, rpy2, the R packages `gamlss`, `gamlss.dist` and `nlme`, the Python packages used by
-the scripts and NormGAMLSS):
+**Mallus, Yang, Kia, Grootswagers, Nunes, Ros, Wolfers (2026).**
+*A Lifespan Normative Reference for Spectral Signatures of Brain Activity.*
+Under review.
+
+The repository covers, from the recordings to the results of the paper:
+
+- **Preprocessing and spectral features** of resting-state EEG: PREP, fixed-length epochs, band powers in dB, peak alpha frequency and the
+  aperiodic 1/f parameters per channel, averaged over 11 cortical regions
+- **Normative models**: 121 GAMLSS models (sinh-arcsinh family), one per feature and region, with covariate-dependent location, scale and shape
+  and a random site intercept, fitted with [NormGAMLSS](https://github.com/NormGAMLSS/NormGAMLSS) (Sharma et al.)
+- **Z-scores and validation** of a held-out reference and of the diagnostic cohorts, calibration summaries and the comparison of the
+  standard and the ICA preprocessing
+- **Transfer of the trained models to an unseen site** without refitting, including sweeps by calibration sample size
+- **Lifespan trajectories, group comparisons, classifiers** and the builders of the figures and tables of the paper and its supplement
+- **Shared models and files**: slim, data-free copies of the 121 models and the tables that accompany the paper (see Shared files)
+
+## Citation
+
+
+If you use this code, the models or the shared files, please cite:
+
+1. Mallus, F. A. et al. A lifespan normative reference for spectral signatures of brain activity. Research Square (2026).
+   https://doi.org/10.21203/rs.3.rs-9544150/v1
+2. Mallus, F. A. et al. From early to contemporary normative modeling: Mapping individual differences in neurophysiological
+   signals. Imaging Neuroscience 4, IMAG.a.1269 (2026). https://doi.org/10.1162/IMAG.a.1269
+3. Sharma, N. et al. Transferable conditional brain charts link cortico-subcortical structure to Alzheimer's disease progression.
+   Preprint at https://doi.org/10.48550/ARXIV.2610.21660 (2026). Describes NormGAMLSS (release v0.2.0, code at
+   https://github.com/NormGAMLSS/NormGAMLSS, documentation at https://normgamlss.github.io/NormGAMLSS/).
+
+For the history of M/EEG normative modeling, from the early approaches to contemporary distributional models, see the review
+Mallus et al. (2026) [2].
+
+`CITATION.cff` holds the same information in machine-readable form.
+
+## Installation
+
+### Recommended: conda environment
+
+This method ensures that R, Python and `rpy2` all come from the same environment, which prevents compatibility problems.
+
+**Important:** Python, R, `rpy2` and the R packages `gamlss`, `gamlss.dist` and `nlme` **must all come from the same environment**. Mixing a
+system R with a conda Python will cause crashes.
+
+#### 1. Create the conda environment
 
 ```bash
 conda env create -f environment.yml
 conda activate sqeegnorms
 ```
 
-Python, R and `rpy2` must come from the same environment. The versions are those of the analyses of the paper (Python 3.10.13,
-R 4.3.2, gamlss 5.4.22, gamlss.dist 6.1.1, MNE-Python 1.10.0, specparam/FOOOF 1.1.1, SciPy 1.14.1, scikit-learn 1.7.1,
-statsmodels 0.14.5). PyPREP 0.5.0 (the version of the preprocessing of the paper) and openpyxl 3.1.5. Fig. 1 needs Chrome (headless) once to render `Figure1A.svg` to PDF.
+The environment holds Python 3.10, R 4.3, `rpy2`, the R packages `gamlss`, `gamlss.dist` and `nlme`, the Python packages used by the scripts
+and NormGAMLSS. The versions are those of the analyses of the paper (Python 3.10.13, R 4.3.2, gamlss 5.4.22, gamlss.dist 6.1.1, MNE-Python
+1.10.0, specparam/FOOOF 1.1.1, SciPy 1.14.1, scikit-learn 1.7.1, statsmodels 0.14.5, PyPREP 0.5.0, openpyxl 3.1.5). Fig. 1 needs Chrome
+(headless) once to render `Figure1A.svg` to PDF.
+
+#### 2. Verify the installation
+
+```bash
+python -c "import normgamlss; print(normgamlss.__file__)"
+python -c "import rpy2.robjects as ro; print(ro.r('R.version.string'))"
+python -c "from normgamlss import Gamlss; print('Gamlss import OK')"
+```
+
+## Datasets
+
+All EEG datasets of the reference cohort are publicly available via OpenNeuro under the following accession identifiers:
+
+ds004577, ds004186, ds003944, ds003947, ds003775, ds003478, ds004148, ds003838, ds005385, ds003602, ds004504.
+
+See Supplementary Table S1 of the manuscript for dataset details.
 
 ## Data
+
 
 The pipeline starts from resting-state EEG recordings in one folder per run (for example one for the training recordings and one
 for the test recordings), each subject in its own folder with the BIDS sidecar JSON next to the recording, and from master CSV
@@ -29,6 +89,7 @@ the user. The variants (`variants_and_tests/`) need three more files in the same
 `train_all_clean_CONTROLONLY.csv`, `train_all_clean_TDB.csv` and `test_all_clean_TDB.csv`.
 
 ## Pipeline
+
 
 | Stage | Folder | Purpose |
 |---|---|---|
@@ -53,13 +114,31 @@ when the pipeline is run.
 
 ## Usage
 
+
 Every script has a docstring with its inputs, outputs and a usage line; run `python <script> --help`. Stages 7 and 10 and the
 figure builders that read several stages take the project root from the environment variable `SQEEGNORMS_ROOT`, a folder that holds
 the stage outputs in the layout `4_Training/`, `5_Z_scores_calculation/`, `7_LifespanTrajectories_reference/` and so on.
 Models are trained with one job per model (`4_Training/train_models.py --only_features`) and merged with
 `4_Training/merge_training_outputs.py`.
 
+### Scoring new individuals with the shared slim models
+
+A slim model needs no training data. Load it with `Gamlss.load_model` and score a table with the columns `age`, `sex`, `eyes`, `site`,
+`pct_retained`, `fooof_r2_mean`, `rs_time_total` and the feature column of the model:
+
+```python
+import pandas as pd
+from normgamlss import Gamlss
+
+model = Gamlss.load_model("model_LeftFrontalLobe_alpha_dB_formula1_slim.rds")   # loads as <model_name>_slim
+new_data = pd.read_csv("new_individuals.csv")
+z_scores = model.z_score(new_data, train_data=None)
+```
+
+For the commands that run every step of the pipeline with the settings of the paper, see the end of this file.
+
 ## External-site preparation
+
 
 The external test site (TDBRAIN) is prepared with the same stages as the main data: preprocessing (`00_Preprocessing`), epoching,
 feature extraction and region averaging (`1_Epoching` to `3_RegionAvg`), run on the recordings of that site. The two resulting
@@ -69,6 +148,7 @@ cleaned feature tables (the training-format table and the test-format table of t
 supplied by the user.
 
 ## Shared files
+
 
 Besides the code, the following files accompany the paper (Supplementary Data):
 
@@ -87,26 +167,20 @@ without the training data through the NormGAMLSS functions (`z_score`, `centiles
 of this repository that read full models (`5_Z_scores_calculation/zscores.py`, `SiteTransfer/site_transfer.py`,
 `7_LifespanTrajectories_reference/export_model_grid.py`) are run on models trained with `4_Training/train_models.py`.
 
-## Background
+## Features
 
-For the history of M/EEG normative modeling, from the early approaches to contemporary distributional models, see the review
-Mallus et al. (2026) [2].
-
-## Citation
-
-If you use this code, the models or the shared files, please cite:
-
-1. Mallus, F. A. et al. A lifespan normative reference for spectral signatures of brain activity. Research Square (2026).
-   https://doi.org/10.21203/rs.3.rs-9544150/v1
-2. Mallus, F. A. et al. From early to contemporary normative modeling: Mapping individual differences in neurophysiological
-   signals. Imaging Neuroscience 4, IMAG.a.1269 (2026). https://doi.org/10.1162/IMAG.a.1269
-3. Sharma, N. et al. Transferable conditional brain charts link cortico-subcortical structure to Alzheimer's disease progression.
-   Preprint at https://doi.org/10.48550/ARXIV.2610.21660 (2026). Describes NormGAMLSS (release v0.2.0, code at
-   https://github.com/NormGAMLSS/NormGAMLSS, documentation at https://normgamlss.github.io/NormGAMLSS/).
-
-`CITATION.cff` holds the same information in machine-readable form.
+- Preprocessing of resting-state EEG with PREP, fixed-length epochs and amplitude rejection
+- Spectral features per channel and per region: five band powers (dB), peak alpha frequency, 1/f intercept and exponent, three band ratios
+- 121 normative models with age, sex, eyes condition, data-quality covariates and a random site effect
+- Z-scores of held-out reference individuals and of diagnostic cohorts, calibration and validation summaries
+- Site transfer to unseen sites with offsets of one to four distribution parameters and shrinkage of the location offset
+- Lifespan trajectories, lateralization and sex agreement, robustness to the training split and to the training set
+- Group comparisons, Mahalanobis distances, classifiers with permutation tests, leave-one-feature-out analyses
+- Figure and table builders of the paper and the supplement
+- Slim, data-free copies of the models that score new individuals with NormGAMLSS
 
 ## References of the methods and data used
+
 
 - Stasinopoulos, D. M. & Rigby, R. A. Generalized Additive Models for Location Scale and Shape (GAMLSS) in R. Journal of Statistical
   Software 23, 1-46 (2008); Stasinopoulos, M. D., Rigby, R. A. & Bastiani, F. D. GAMLSS: A distributional regression approach.
@@ -128,10 +202,17 @@ If you use this code, the models or the shared files, please cite:
 
 ## License
 
+
 MIT License, see the `LICENSE` file of the repository. Please cite the work listed under Citation when you use the code, the models or the
 shared files.
 
+## Contact
+
+Francesco Mallus: francesco.mallus@outlook.com  
+Thomas Wolfers: dr.thomas.wolfers@gmail.com
+
 ## Reproducing the paper: commands in order
+
 
 The commands below run every step with the settings of the paper (200 Hz, 0.5 to 50 Hz, 8 s epochs, 500 µV rejection, 11 features
 in 11 regions, df ladder 6,5,4 → 5,4,3 → 4,3,2, 10,000 permutations, 10-fold cross-validation, 262 calibration individuals for site
@@ -314,3 +395,10 @@ python 9_BigTable_results/figure5_build.py --stats $D/group_comparison/statistic
 
 **12. Supplementary figures and tables** (written to `supplementary/`): each builder in `10_Supplement/` documents its inputs and
 outputs in its docstring (`python 10_Supplement/<script>.py --help`); `build_supp_tables.py` assembles the tables.
+
+## Acknowledgments
+
+- The GAMLSS package in R: [https://www.gamlss.com/](https://www.gamlss.com/)
+- NormGAMLSS (Sharma et al.): [https://github.com/NormGAMLSS/NormGAMLSS](https://github.com/NormGAMLSS/NormGAMLSS)
+- The `rpy2` library: [https://rpy2.github.io/](https://rpy2.github.io/)
+- [MNE-Python](https://mne.tools/), [PyPREP](https://github.com/sappelhoff/pyprep) and [FOOOF / specparam](https://fooof-tools.github.io/fooof/)

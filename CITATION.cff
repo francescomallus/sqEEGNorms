@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this software, the models or the shared files, please cite the work below, then NormGAMLSS."
+title: "sqEEGNorms: normative models of the resting EEG spectrum across the lifespan"
+authors:
+  - family-names: Mallus
+    given-names: Francesco Antonio
+repository-code: "https://github.com/francescomallus/sqEEGNorms"
+license: MIT
+preferred-citation:
+  type: article
+  title: "A lifespan normative reference for spectral signatures of brain activity"
+  journal: "Research Square"
+  year: 2026
+  doi: "10.21203/rs.3.rs-9544150/v1"
+  authors:
+    - {family-names: Mallus, given-names: Francesco Antonio}
+references:
+  - type: article
+    title: "From early to contemporary normative modeling: Mapping individual differences in neurophysiological signals"
+    authors:
+      - {family-names: Mallus, given-names: Francesco Antonio}
+    journal: "Imaging Neuroscience"
+    volume: 4
+    issue: "IMAG.a.1269"
+    doi: "10.1162/IMAG.a.1269"
+    year: 2026
+    notes: "Review of M/EEG normative modeling; see it for the history of the field. Mallus et al."
+  - type: generic
+    title: "Transferable conditional brain charts link cortico-subcortical structure to Alzheimer's disease progression"
+    authors:
+      - {family-names: Sharma, given-names: Nitin}
+    doi: "10.48550/ARXIV.2610.21660"
+    year: 2026
+    url: "https://github.com/NormGAMLSS/NormGAMLSS"
+    notes: "Describes NormGAMLSS (release v0.2.0); documentation at https://normgamlss.github.io/NormGAMLSS/. Sharma et al."

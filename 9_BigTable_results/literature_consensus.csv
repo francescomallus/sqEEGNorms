@@ -1,0 +1,67 @@
+feature,disorder,label
+δ [dB],Alzheimer,confirmed
+δ [dB],FTD,extended
+δ [dB],ADHD,extended
+δ [dB],ASD,extended
+δ [dB],Anxiety,na
+δ [dB],PTSD,underpow
+θ [dB],Alzheimer,confirmed
+θ [dB],FTD,confirmed
+θ [dB],ADHD,extended
+θ [dB],ASD,extended
+θ [dB],Anxiety,na
+θ [dB],PTSD,underpow
+α [dB],Alzheimer,confirmed
+α [dB],FTD,extended
+α [dB],ADHD,disputed
+α [dB],ASD,extended
+α [dB],Anxiety,na
+α [dB],PTSD,underpow
+β [dB],Alzheimer,confirmed
+β [dB],FTD,extended
+β [dB],ADHD,extended
+β [dB],ASD,extended
+β [dB],Anxiety,na
+β [dB],PTSD,underpow
+γ [dB],Alzheimer,extended
+γ [dB],FTD,underpow
+γ [dB],ADHD,na
+γ [dB],ASD,confirmed
+γ [dB],Anxiety,na
+γ [dB],PTSD,underpow
+PAF,Alzheimer,confirmed
+PAF,FTD,confirmed
+PAF,ADHD,na
+PAF,ASD,extended
+PAF,Anxiety,na
+PAF,PTSD,underpow
+1/f slope,Alzheimer,confirmed
+1/f slope,FTD,underpow
+1/f slope,ADHD,na
+1/f slope,ASD,na
+1/f slope,Anxiety,na
+1/f slope,PTSD,underpow
+1/f int.,Alzheimer,confirmed
+1/f int.,FTD,confirmed
+1/f int.,ADHD,extended
+1/f int.,ASD,na
+1/f int.,Anxiety,extended
+1/f int.,PTSD,underpow
+θ/β,Alzheimer,confirmed
+θ/β,FTD,extended
+θ/β,ADHD,na
+θ/β,ASD,na
+θ/β,Anxiety,na
+θ/β,PTSD,underpow
+θ/α,Alzheimer,confirmed
+θ/α,FTD,extended
+θ/α,ADHD,disputed
+θ/α,ASD,na
+θ/α,Anxiety,na
+θ/α,PTSD,underpow
+Fast/Slow,Alzheimer,confirmed
+Fast/Slow,FTD,extended
+Fast/Slow,ADHD,extended
+Fast/Slow,ASD,extended
+Fast/Slow,Anxiety,na
+Fast/Slow,PTSD,underpow

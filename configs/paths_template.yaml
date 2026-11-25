@@ -1,0 +1,3 @@
+data_root: /path/to/eeg/data
+output_root: /path/to/outputs
+models_root: /path/to/models

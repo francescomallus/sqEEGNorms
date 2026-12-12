@@ -6,8 +6,8 @@ site, and the analyses behind the figures and the supplementary information.
 
 Code and derived data accompanying:
 
-**Mallus, Yang, Kia, Grootswagers, Nunes, Ros, Wolfers (2026).**
-*A Lifespan Normative Reference for Spectral Signatures of Brain Activity.*
+**Mallus, Sharma, Kand, Yang, Kia, Grootswagers, Nunes, Dinga, Ros, Wolfers (2026).**
+*Resting EEG spectra deviate from transferable lifespan norms in dementia but not mental disorders.*
 Under review.
 
 The repository covers, from the recordings to the results of the paper:
@@ -27,8 +27,8 @@ The repository covers, from the recordings to the results of the paper:
 
 If you use this code, the models or the shared files, please cite:
 
-1. Mallus, F. A. et al. A lifespan normative reference for spectral signatures of brain activity. Research Square (2026).
-   https://doi.org/10.21203/rs.3.rs-9544150/v1
+1. Mallus, F. A. et al. Resting EEG spectra deviate from transferable lifespan norms in dementia but not mental disorders.
+   Under review (2026).
 2. Mallus, F. A. et al. From early to contemporary normative modeling: Mapping individual differences in neurophysiological
    signals. Imaging Neuroscience 4, IMAG.a.1269 (2026). https://doi.org/10.1162/IMAG.a.1269
 3. Sharma, N. et al. Transferable conditional brain charts link cortico-subcortical structure to Alzheimer's disease progression.

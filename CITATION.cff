@@ -8,12 +8,20 @@ repository-code: "https://github.com/francescomallus/sqEEGNorms"
 license: MIT
 preferred-citation:
   type: article
-  title: "A lifespan normative reference for spectral signatures of brain activity"
-  journal: "Research Square"
+  title: "Resting EEG spectra deviate from transferable lifespan norms in dementia but not mental disorders"
+  status: submitted
   year: 2026
-  doi: "10.21203/rs.3.rs-9544150/v1"
   authors:
     - {family-names: Mallus, given-names: Francesco Antonio}
+    - {family-names: Sharma, given-names: Nitin}
+    - {family-names: Kand, given-names: Atharva}
+    - {family-names: Yang, given-names: Yanwu}
+    - {family-names: Kia, given-names: Seyed Mostafa}
+    - {family-names: Grootswagers, given-names: Tijl}
+    - {family-names: Nunes, given-names: Abraham}
+    - {family-names: Dinga, given-names: Richard}
+    - {family-names: Ros, given-names: Tomas}
+    - {family-names: Wolfers, given-names: Thomas}
 references:
   - type: article
     title: "From early to contemporary normative modeling: Mapping individual differences in neurophysiological signals"

@@ -130,7 +130,7 @@ A slim model needs no training data. Load it with `Gamlss.load_model` and score 
 import pandas as pd
 from normgamlss import Gamlss
 
-model = Gamlss.load_model("model_LeftFrontalLobe_alpha_dB_formula1_slim.rds")   # loads as <model_name>_slim
+model = Gamlss.load_model("slim_models/model_LeftFrontalLobe_alpha_dB_formula1_slim.rds")   # loads as <model_name>_slim
 new_data = pd.read_csv("new_individuals.csv")
 z_scores = model.z_score(new_data, train_data=None)
 ```
@@ -159,7 +159,7 @@ Besides the code, the following files accompany the paper (Supplementary Data):
 | `site_random_effects.csv` | site offset (random intercept of the location submodel) and calibration of every model at every training site | reference table |
 | `fold_agreement_by_age_window.csv` | agreement of the re-split fits in age windows, behind Supplementary Fig. S8 | reference table (the curves and pairwise tables that `10_Supplement/supp_resplit_S7_S8.py` reads are written by `variants_and_tests/resplit_stability.py` and `resplit_concordance.py`) |
 | `model_specification.csv` | formula and link of each submodel | reference table |
-| `model_<region>_<feature>_formula1_slim.rds` | the 121 trained models as slim, data-free copies written with the official NormGAMLSS function `Gamlss.export_slim` (coefficients, site effects and each smooth curve on a grid of age; no row of the data) | NormGAMLSS (`Gamlss.load_model`, then `z_score(test_data, train_data=None)`), see below |
+| `slim_models/model_<region>_<feature>_formula1_slim.rds` | the 121 trained models as slim, data-free copies written with the official NormGAMLSS function `Gamlss.export_slim` (coefficients, site effects and each smooth curve on a grid of age; no row of the data) | NormGAMLSS (`Gamlss.load_model`, then `z_score(test_data, train_data=None)`), see below |
 
 The slim models are written from the trained models with `4_Training/export_slim_models.py`. Only the slim models are shared, not the
 full fitted models. A slim model is loaded with `Gamlss.load_model` (it loads as `<model_name>_slim`) and scores new individuals

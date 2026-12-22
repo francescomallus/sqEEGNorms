@@ -15,7 +15,7 @@ Inputs:  <project_root>/<diagnosis>/<EC|EO>_epochs_<epoch_len>s[_ICA]/features/p
          standard_1020 or GSN-HydroCel-128.
          the Koessler electrode table (--atlas): one row per 10-10 electrode with the columns Labels, MNI_x, MNI_y, MNI_z and
          Anatomical Structure, taken from the paper cited below; it is not distributed with this repository
-Atlas: Koessler, L. et al. Automated cortical projection of EEG sensors: Anatomical correlation via the international 10-10 system. NeuroImage 46, 64-72 (2009). https://doi.org/10.1016/j.neuroimage.2010.04.026
+Atlas: Koessler, L. et al. Automated cortical projection of EEG sensors: Anatomical correlation via the international 10-10 system. NeuroImage 46, 64-72 (2009). https://doi.org/10.1016/j.neuroimage.2009.02.006
 
 Outputs: <out_dir>/{train,test}_channelwise_psd[_ICA].csv
          <out_dir>/koessler_avg_psd[_ICA]_{train,test}.csv

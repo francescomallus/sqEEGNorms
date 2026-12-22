@@ -9,7 +9,7 @@ reference centroid?) and, within each diagnosis, male against female or eyes clo
 stratified reference. Benjamini-Hochberg correction.
 
 Inputs:  all_diags_zscores_allrows.csv (diagnoses_zscore_table.py), the Koessler electrode table (columns Labels, MNI_x, MNI_y,
-         MNI_z, Anatomical Structure; Koessler, L. et al. Automated cortical projection of EEG sensors: Anatomical correlation via the international 10-10 system. NeuroImage 46, 64-72 (2009).; https://doi.org/10.1016/j.neuroimage.2010.04.026)
+         MNI_z, Anatomical Structure; Koessler, L. et al. Automated cortical projection of EEG sensors: Anatomical correlation via the international 10-10 system. NeuroImage 46, 64-72 (2009).; https://doi.org/10.1016/j.neuroimage.2009.02.006)
 Outputs: <out_dir>/Figure_S16.png/.pdf/.svg, Figure4_statistics.csv, Figure4_statistics_formatted.txt, regionwise_binary_auc.csv
 
 Usage:

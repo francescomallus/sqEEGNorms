@@ -192,7 +192,7 @@ of this repository that read full models (`5_Z_scores_calculation/zscores.py`, `
 - Gramfort, A. et al. MEG and EEG data analysis with MNE-Python. Front. Neurosci. 7, 267 (2013).
 - Donoghue, T. et al. Parameterizing neural power spectra into periodic and aperiodic components. Nat. Neurosci. 23, 1655-1665 (2020).
 - Koessler, L. et al. Automated cortical projection of EEG sensors: Anatomical correlation via the international 10-10 system.
-  NeuroImage 46, 64-72 (2009), https://doi.org/10.1016/j.neuroimage.2010.04.026 (the electrode table used by
+  NeuroImage 46, 64-72 (2009), https://doi.org/10.1016/j.neuroimage.2009.02.006 (the electrode table used by
   `3_RegionAvg/region_average_psd.py`; not distributed here).
 - Van Dijk, H. et al. The two decades brainclinics research archive for insights in neurophysiology (TDBRAIN) database. Sci. Data 9,
   333 (2022).
